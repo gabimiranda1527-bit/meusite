@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Pergunta</title>
+    <style>
+        body {
+            background: #ffc0cb;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            overflow: hidden;
+        }
+
+        /* Fundo com corações */
+        body::before {
+            content: "💗 💕 💖 💞 💓";
+            font-size: 5rem;
+            opacity: 0.15;
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #b30059;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .sim {
+            background: #ff4d88;
+            color: white;
+        }
+
+        .nao {
+            background: #e63946;
+            color: white;
+            position: absolute;
+            transition: all 0.3s ease; /* Fuga mais devagar */
+        }
+
+        #container {
+            position: relative;
+            height: 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Você quer namorar comigo?</h1>
+
+    <div id="container">
+        <button class="sim" onclick="alert('Awn que bom! 😄')">Sim</button>
+        <button class="nao" id="naoBtn">Não</button>
+    </div>
+
+    <script>
+        const nao = document.getElementById("naoBtn");
+
+        nao.addEventListener("mouseover", () => {
+            const maxX = window.innerWidth - 150;
+            const maxY = window.innerHeight - 150;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            nao.style.left = x + "px";
+            nao.style.top = y + "px";
+        });
+    </script>
+
+</body>
+</html>
